@@ -1,0 +1,155 @@
+{
+  "version": "1.0.1",
+  "verlauf": [
+    {
+      "version": "1.0.1",
+      "datum": "2026-12-25",
+      "aenderungen": [
+        "App-Symbol, Installation und Benachrichtigungen funktionieren auch auf der Hauptadresse"
+      ],
+      "changes": [
+        "App icon, installation and notifications also work on the main address"
+      ]
+    },
+    {
+      "version": "1.0.0",
+      "datum": "2026-12-25",
+      "aenderungen": [
+        "Erste Version für alle",
+        "Einrichtung kann Stellplätze, Plan und Benutzer aus der Beta übernehmen"
+      ],
+      "changes": [
+        "First version for everyone",
+        "Setup can copy spaces, map and users from the beta"
+      ]
+    },
+    {
+      "version": "0.7.0",
+      "datum": "2026-12-25",
+      "aenderungen": [
+        "Verwaltung: Beim Verringern der Stellplätze fragt die App nach. Name und Lage im Plan bleiben gespeichert und kommen beim Erhöhen zurück",
+        "Verwaltung: deutlichere Warnung vor dem Löschen des Plans",
+        "Meldungen sind auch über offenen Fenstern sichtbar"
+      ],
+      "changes": [
+        "Administration: the app asks before reducing the number of spaces. Name and map position are kept and return when you raise it",
+        "Administration: clearer warning before deleting the map",
+        "Messages are visible above open windows"
+      ]
+    },
+    {
+      "version": "0.6.0",
+      "datum": "2026-12-25",
+      "aenderungen": [
+        "Beim Abmelden bekommst du einen Code, mit dem du dich selbst wieder anmelden kannst",
+        "Anmeldeseite: Hilfe bei verlorenem Code, mit Notzugang für den Admin"
+      ],
+      "changes": [
+        "When signing out you get a code to sign in again yourself",
+        "Sign-in page: help with a lost code, including admin recovery"
+      ]
+    },
+    {
+      "version": "0.5.1",
+      "datum": "2026-12-25",
+      "aenderungen": [
+        "„Meine Einträge“ zeigt Stellplatz und Benutzername"
+      ],
+      "changes": [
+        "\"My entries\" shows your space and user name"
+      ]
+    },
+    {
+      "version": "0.5.0",
+      "datum": "2026-12-25",
+      "aenderungen": [
+        "Plan nutzt die ganze Bildschirmbreite",
+        "Stellplatz antippen öffnet seinen Kalender: freie Zeiten grün, belegte rot, gleich buchen, anfragen oder freigeben"
+      ],
+      "changes": [
+        "Map uses the full screen width",
+        "Tap a space to open its calendar: free times green, taken times red; book, ask or release right there"
+      ]
+    },
+    {
+      "version": "0.4.1",
+      "datum": "2026-12-25",
+      "aenderungen": [
+        "Plan: Stellplätze werden auf allen Servern richtig gespeichert und farbig angezeigt",
+        "Plan: doppelte Liste darunter entfernt",
+        "Fehler am Server werden als solche gemeldet, nicht als fehlende Verbindung"
+      ],
+      "changes": [
+        "Map: spaces are saved correctly on all servers and shown in colour",
+        "Map: removed the duplicate list below",
+        "Server errors are reported as such instead of as a missing connection"
+      ]
+    },
+    {
+      "version": "0.4.0",
+      "datum": "2026-12-25",
+      "aenderungen": [
+        "Grafischer Plan: grün frei, rot belegt, orange unbekannt; Stellplatz im Plan antippen zum Buchen oder Anfragen",
+        "Verwaltung: Plan als Bild hochladen und Stellplätze einzeichnen",
+        "Leerer Streifen über der Kopfzeile in manchen Browsern behoben"
+      ],
+      "changes": [
+        "Site map: green free, red taken, orange unknown; tap a space to book or ask",
+        "Administration: upload a map and mark the spaces",
+        "Fixed an empty strip above the header in some browsers"
+      ]
+    },
+    {
+      "version": "0.3.0",
+      "datum": "2026-12-25",
+      "aenderungen": [
+        "Benachrichtigungen: bei Anfragen, Zusagen, Buchungen und Stornierungen, je Gerät ein- und ausschaltbar",
+        "Nachricht zu einer Anfrage antippen, um den eigenen Platz gleich zu geben",
+        "Testnachricht in den Einstellungen"
+      ],
+      "changes": [
+        "Notifications for requests, offers, bookings and cancellations, on or off per device",
+        "Tap a request notification to give your space right away",
+        "Test message in the settings"
+      ]
+    },
+    {
+      "version": "0.2.0",
+      "datum": "2026-12-25",
+      "aenderungen": [
+        "Kalender mit Wochenansicht: im Voraus freigeben, buchen, anfragen und sich informieren",
+        "Stellplatz antippen, um ihn zu buchen oder gezielt anzufragen",
+        "Zeitraum im Kalender mit dem Finger aufziehen, Stunden auf der Leiste einstellen",
+        "Kalender zeigt, wann Plätze frei gemeldet sind"
+      ],
+      "changes": [
+        "Calendar with week view: release, book, ask and check ahead",
+        "Tap a space to book it or ask for it",
+        "Drag across the calendar to choose days, set hours on the bar",
+        "Calendar shows when spaces are marked as free"
+      ]
+    },
+    {
+      "version": "0.1.1",
+      "datum": "2026-12-25",
+      "aenderungen": [
+        "Freigabe zurückziehen storniert Buchungen, Betroffene sehen einen Hinweis",
+        "Einrichtung meldet leere oder fehlende Dateien"
+      ],
+      "changes": [
+        "Withdrawing a release cancels its bookings, those affected see a notice",
+        "Setup reports empty or missing files"
+      ]
+    },
+    {
+      "version": "0.1.0",
+      "datum": "2026-12-25",
+      "aenderungen": [
+        "Erste Beta: Anmelden mit Einladungscode, Stellplatz freigeben, freien Platz buchen, Anfrage an alle, Verwaltung"
+      ],
+      "changes": [
+        "First beta: sign in with an invitation code, release your space, book a free space, ask everyone, administration"
+      ]
+    }
+  ]
+}
