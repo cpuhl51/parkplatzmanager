@@ -468,6 +468,8 @@ try {
                 [(int)$me['spot_id'], $me['id'], $e, $s]
             ), 'id');
             $push->add($to, $spot ? 'requestone' : 'request', ['n' => $me['name'], 'm' => $note], $s, $e, "#give=$rid", "r$rid");
+            // Bestätigung an die eigenen Geräte, damit man sieht, dass die Anfrage draußen ist.
+            $push->add([$me['id']], $spot ? 'sentone' : 'sent', ['s' => $spot ? spotLabel($db, $spot) : ''], $s, $e, '#mine', "r$rid");
             out(['ok' => true]);
 
         case 'unrequest':

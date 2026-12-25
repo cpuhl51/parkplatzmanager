@@ -19,6 +19,7 @@ de: {
     given: ["Du bekommst {s}", "{r}. Von {n}."], cancelled: ["Deine Buchung für {s} wurde storniert", "{r}. Der Platz steht nicht mehr zur Verfügung."],
     booked: ["{s} ist gebucht", "{n}: {r}"], unbooked: ["{s}: Buchung storniert", "{n}: {r}"],
     released: ["{s} ist freigegeben", "Von {n}: {r}"], unreleased: ["{s}: Freigabe zurückgezogen", "Von {n}: {r}"],
+    sent: ["Deine Anfrage an alle ist verschickt", "{r}"], sentone: ["Deine Anfrage an {s} ist verschickt", "{r}"],
     test: ["Testnachricht", "Benachrichtigungen funktionieren auf diesem Gerät."]
   },
   menu: "Menü", close: "Schließen", cancel: "Abbrechen", ok: "OK", save: "Speichern", saved: "Gespeichert", del: "Löschen",
@@ -93,6 +94,7 @@ en: {
     given: ["You get {s}", "{r}. From {n}."], cancelled: ["Your booking for {s} was cancelled", "{r}. The space is no longer available."],
     booked: ["{s} is booked", "{n}: {r}"], unbooked: ["{s}: booking cancelled", "{n}: {r}"],
     released: ["{s} is released", "By {n}: {r}"], unreleased: ["{s}: release withdrawn", "By {n}: {r}"],
+    sent: ["Your request to everyone has been sent", "{r}"], sentone: ["Your request to {s} has been sent", "{r}"],
     test: ["Test message", "Notifications work on this device."]
   },
   menu: "Menu", close: "Close", cancel: "Cancel", ok: "OK", save: "Save", saved: "Saved", del: "Delete",
