@@ -432,9 +432,15 @@ function spotRow(s) {
     h("span", { class: "chev", "aria-hidden": "true" }, "›")));
 }
 const withdrawBtn = r => btn(t("withdraw"), e => act(e.currentTarget, async () => { await api("unrequest", { id: r.id }); await refresh(); }), "small");
-const giveDlg = r => confirmDlg(t("giveQ", { n: r.name }), t("giveT", { r: range(r) }) + (r.note ? " „" + r.note + "“" : ""), t("give"), async () => {
-  await api("accept", { id: r.id }); toast(t("gave", { n: r.name })); await refresh();
-}, false);
+function giveDlg(r) {
+  const note = h("input", { maxlength: 120, placeholder: t("giveNotePh") });
+  openDlg(t("giveQ", { n: r.name }), r.note ? h("p", { class: "notice" }, "„" + r.note + "“") : null, h("p", {}, t("giveT", { r: range(r) })),
+    field(t("giveNote", { n: r.name }), note), h("div", { class: "foot" }, btn(t("cancel"), closeDlg),
+      btn(t("give"), e => act(e.currentTarget, async () => {
+        await api("accept", { id: r.id, note: note.value });
+        closeDlg(); toast(t("gave", { n: r.name })); await refresh();
+      }), "primary")));
+}
 function requestRow(r) {
   return h("li", {}, h("div", { class: "grow" }, h("strong", {}, r.mine ? (r.spot ? t("myRequestTo", { s: r.spot }) : t("myRequest")) : t(r.spot ? "needsYours" : "needs", { n: r.name })), h("div", {}, range(r)), r.note ? h("small", {}, r.note) : null),
     r.mine ? withdrawBtn(r) : S.me.spot ? btn(t("give"), () => giveDlg(r), "small") : null);
@@ -588,7 +594,7 @@ const views = {
     h("h1", { class: "withsub" }, t("mine")),
     h("p", { class: "soft sub" }, (S.me.spotLabel || t("noSpot")) + " · " + S.me.name),
     h("h2", {}, t("myBookings")),
-    list(S.bookings.map(b => h("li", {}, h("div", { class: "grow" }, h("strong", {}, b.label), h("div", {}, range(b))),
+    list(S.bookings.map(b => h("li", {}, h("div", { class: "grow" }, h("strong", {}, b.label), h("div", {}, range(b)), b.note ? h("small", {}, "„" + b.note + "“") : null),
       btn(t("unbook"), () => confirmDlg(t("unbookQ"), b.label + ": " + range(b), t("unbook"), async () => { await api("unbook", { id: b.id }); toast(t("unbooked")); await refresh(); }), "small"))), t("noBookings")),
     S.me.spot ? [h("h2", {}, t("myReleases", { s: S.me.spotLabel })),
       list(S.releases.map(r => h("li", {}, h("div", { class: "grow" }, h("strong", {}, range(r)), r.bookings.map(b => h("small", {}, t("by", { n: b.name }) + ": " + range(b)))),

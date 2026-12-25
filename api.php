@@ -228,7 +228,7 @@ function state(Db $db, array $me): array
         'spots' => spotStates($db, $now),
         'releases' => $releases,
         'notices' => $db->all('SELECT id,label,start_at,end_at FROM {notices} WHERE user_id=? ORDER BY start_at', [$me['id']]),
-        'bookings' => $db->all('SELECT b.id,s.label,b.start_at,b.end_at FROM {bookings} b JOIN {spots} s ON s.id=b.spot_id WHERE b.user_id=? AND b.end_at>? ORDER BY b.start_at', [$me['id'], $now]),
+        'bookings' => $db->all('SELECT b.id,s.label,b.start_at,b.end_at,b.note FROM {bookings} b JOIN {spots} s ON s.id=b.spot_id WHERE b.user_id=? AND b.end_at>? ORDER BY b.start_at', [$me['id'], $now]),
         'requests' => $db->all('SELECT r.id,r.start_at,r.end_at,r.note,u.name,(r.user_id=?) AS mine,s.label AS spot FROM {requests} r JOIN {users} u ON u.id=r.user_id LEFT JOIN {spots} s ON s.id=r.spot_id WHERE r.end_at>? AND (r.spot_id IS NULL OR r.user_id=? OR r.spot_id=?) ORDER BY r.start_at', [$me['id'], $now, $me['id'], (int)$me['spot_id']]),
     ];
 }
@@ -484,7 +484,8 @@ try {
                 throw new ApiError('no_spot');
             }
             $rid = id($in);
-            $db->tx(function () use ($db, $push, $me, $rid) {
+            $note = cleanText($in['note'] ?? '', 120);
+            $db->tx(function () use ($db, $push, $me, $rid, $note) {
                 lockSpot($db, $me['spot_id']);
                 $r = $db->row('SELECT * FROM {requests} WHERE id=? FOR UPDATE', [$rid]);
                 if (!$r || $r['end_at'] <= time() || ($r['spot_id'] && $r['spot_id'] !== $me['spot_id'])) {
@@ -498,11 +499,11 @@ try {
                     throw new ApiError('taken', 409);
                 }
                 addRelease($db, $me['spot_id'], $s, $r['end_at']);
-                $db->run('INSERT INTO {bookings} (spot_id,user_id,start_at,end_at) VALUES (?,?,?,?)', [$me['spot_id'], $r['user_id'], $s, $r['end_at']]);
+                $db->run('INSERT INTO {bookings} (spot_id,user_id,start_at,end_at,note) VALUES (?,?,?,?,?)', [$me['spot_id'], $r['user_id'], $s, $r['end_at'], $note]);
                 $tag = 'b' . $db->pdo->lastInsertId();
                 $db->run('DELETE FROM {requests} WHERE id=?', [$rid]);
                 $label = spotLabel($db, $me['spot_id']);
-                $push->add([$r['user_id']], 'given', ['s' => $label, 'n' => $me['name']], $s, $r['end_at'], '#mine', $tag);
+                $push->add([$r['user_id']], 'given', ['s' => $label, 'n' => $me['name'], 'm' => $note], $s, $r['end_at'], '#mine', $tag);
                 $others = array_values(array_diff(spotUsers($db, $me['spot_id'], $me['id']), [$r['user_id']]));
                 $push->add($others, 'booked', ['s' => $label, 'n' => (string)$db->val('SELECT name FROM {users} WHERE id=?', [$r['user_id']])], $s, $r['end_at'], '#mine', $tag);
             });

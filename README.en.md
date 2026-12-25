@@ -28,7 +28,7 @@ their invitations. Optionally upload a site map and drag each number onto its sp
 - **Release your space:** "Release my space", choose days and hours. Withdrawing a release cancels other people's
   bookings in that period and notifies them.
 - **Book or ask:** tap a space or "Book a space" and choose the period. Free spaces can be booked at once (up to 31 days);
-  otherwise ask the owner or everyone.
+  otherwise ask the owner or everyone. Requests and replies can include a message.
 - **Calendar** shows the week per space; **My entries** lists your bookings, releases and requests.
 - **Notifications:** turn them on per device under Settings (iPhone: iOS 16.4+, Home Screen app only).
 

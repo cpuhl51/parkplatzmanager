@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 const CONFIG_FILE = __DIR__ . '/config.php';
 const CODE_ALPHABET = '23456789ABCDEFGHJKMNPQRSTUVWXYZ'; // ohne 0/O, 1/I/L
-const SCHEMA = 5;             // Stand der Datenbank-Struktur
+const SCHEMA = 10;            // Stand der Datenbank-Struktur
 const KEEP_DAYS = 30;          // vergangene Einträge danach löschen
 const SESSION_DAYS = 180;      // ungenutzte Anmeldungen danach löschen
 const INVITE_DAYS = 14;
@@ -126,6 +126,9 @@ function createSchema(Db $db): void
     }
     if (!$db->row("SHOW COLUMNS FROM {spots} LIKE 'hidden'")) { // stillgelegt: Name und Lage bleiben zum Wiederherstellen erhalten
         $db->run('ALTER TABLE {spots} ADD hidden TINYINT NOT NULL DEFAULT 0');
+    }
+    if (!$db->row("SHOW COLUMNS FROM {bookings} LIKE 'note'")) { // Nachricht der Person, die ihren Platz gegeben hat
+        $db->run("ALTER TABLE {bookings} ADD note VARCHAR(120) NOT NULL DEFAULT ''");
     }
     $db->setSetting('schema', (string)SCHEMA);
 }

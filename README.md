@@ -63,7 +63,7 @@ Ziehst du eine Freigabe zurück (Menü → Meine Einträge), werden Buchungen an
 „Platz buchen“ oder einen Stellplatz antippen und den Zeitraum wählen.
 - Ist ein Platz frei gemeldet, kannst du ihn sofort buchen (höchstens 31 Tage).
 - Sonst kannst du den Besitzer oder alle fragen, auf Wunsch mit Nachricht.
-  Wer seinen Platz gibt, tippt bei der Anfrage auf „Meinen Platz geben“.
+  Wer seinen Platz gibt, tippt bei der Anfrage auf „Meinen Platz geben“ und kann ebenfalls eine Nachricht mitschicken.
 
 Im **Kalender** siehst du die Woche je Stellplatz. Tippe auf einen Tag oder ziehe über mehrere.
 Deine Buchungen, Freigaben und Anfragen stehen unter **Meine Einträge**.

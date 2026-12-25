@@ -1,6 +1,16 @@
 {
-  "version": "1.0.2",
+  "version": "1.2.0",
   "verlauf": [
+    {
+      "version": "1.2.0",
+      "datum": "2026-12-25",
+      "aenderungen": [
+        "Wer seinen Platz gibt, kann eine Nachricht mitschicken. Sie steht in der Benachrichtigung und unter „Meine Einträge“"
+      ],
+      "changes": [
+        "When giving your space you can add a message. It appears in the notification and under \"My entries\""
+      ]
+    },
     {
       "version": "1.0.2",
       "datum": "2026-12-25",

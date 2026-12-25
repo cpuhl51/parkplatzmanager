@@ -1,6 +1,6 @@
 // Netz zuerst, Zwischenspeicher nur als Reserve. Die Version hier mit version.json gleich halten.
 importScripts("i18n.js");
-const CACHE = "parkapp-" + self.registration.scope + "-1.0.2";
+const CACHE = "parkapp-" + self.registration.scope + "-1.2.0";
 const SHELL = ["./", "style.css", "i18n.js", "app.js", "version.json", "img/icon-192.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
