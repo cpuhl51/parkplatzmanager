@@ -1,0 +1,22 @@
+name: Hochladen und sichern
+on:
+  push:
+    branches: [main, beta]
+  workflow_dispatch:
+concurrency:
+  group: deploy
+permissions:
+  contents: read
+jobs:
+  deploy:
+    # nur im Original-Repo, nicht in Kopien anderer Gemeinschaften
+    if: github.repository == 'cpuhl51/parkplatzmanager' && (github.ref_name == 'main' || github.ref_name == 'beta')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 -I .github/scripts/deploy.py
+        env:
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_USER: ${{ secrets.FTP_USER }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          BRANCH: ${{ github.ref_name }}
